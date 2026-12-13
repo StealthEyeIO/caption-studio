@@ -1,0 +1,10 @@
+{
+ "name": "StealthEye Caption Studio",
+ "short_name": "Captions",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#0d0d0d",
+ "theme_color": "#0d0d0d",
+ "description": "Free captions in your browser \u2014 SRT, VTT, TXT and burn-in. Your media never uploaded."
+}

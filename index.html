@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Caption Studio — Free Captions In Your Browser, No Upload, No Watermark | StealthEye</title>
+<meta name="description" content="Transcribe audio and video to SRT, VTT and TXT on your own device. No watermark, no account, your media never uploaded.">
+<link rel="canonical" href="https://stealtheye.io/caption-studio/">
+<meta name="robots" content="index,follow">
+<link rel="apple-touch-icon" href="https://stealtheye.io/apple-touch-icon.png">
+<meta name="theme-color" content="#0d0d0f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="assets/base.css">
+<style>
+  .count-band { display: flex; flex-wrap: wrap; gap: 14px 44px; margin: 26px 0 6px; }
+  .count-band .cnum { font-size: 34px; font-weight: 700; letter-spacing: -0.01em; display: block; }
+  .count-band .clab { font-size: 11.5px; letter-spacing: 0.14em; color: var(--muted); }
+  .roll-form { max-width: 640px; margin-top: 20px; }
+  .roll-form .fld { margin: 0 0 18px; }
+  .roll-form label, .roll-form legend { display: block; font-size: 14.5px; font-weight: 600; margin: 0 0 6px; }
+  .roll-form .hint { font-size: 13px; color: var(--muted); line-height: 1.55; margin: 4px 0 8px; }
+  .roll-form input[type="text"], .roll-form input[type="email"], .roll-form input[type="number"],
+  .roll-form select, .roll-form textarea { width: 100%; box-sizing: border-box; background: transparent; border: 1px solid var(--line); color: var(--ink); font: inherit; padding: 12px 13px; border-radius: 0; }
+  .roll-form input:focus, .roll-form select:focus, .roll-form textarea:focus { outline: none; border-color: var(--accent); }
+  .roll-form fieldset { border: 1px solid var(--line); padding: 14px 16px 8px; margin: 0 0 18px; }
+  .roll-form .opt { display: flex; gap: 9px; align-items: flex-start; margin: 0 0 10px; font-size: 14.5px; line-height: 1.5; }
+  .roll-form .opt input { margin-top: 3px; flex: 0 0 auto; }
+  .roll-form .opt label { font-weight: 400; margin: 0; }
+  .roll-form .date-row { display: flex; gap: 10px; }
+  .roll-form .date-row input { text-align: center; }
+  .roll-form .submit { background: var(--ink); color: #0d0d0f; border: 0; font-family: var(--mono); font-size: 13px; letter-spacing: 0.1em; padding: 14px 26px; cursor: pointer; margin-top: 4px; }
+  .roll-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .form-msg { max-width: 640px; border: 1px solid var(--line); padding: 16px 18px; margin-top: 18px; line-height: 1.6; }
+  .form-msg.err { border-color: #8a3a3a; }
+  .trust-list li { margin: 0 0 12px; }
+</style>
+<meta property="og:title" content="Caption Studio — Free Captions In Your Browser, No Upload, No Watermark | StealthEye">
+<meta property="og:description" content="Transcribe audio and video to SRT, VTT and TXT on your own device. No watermark, no account, your media never uploaded.">
+<meta property="og:url" content="https://stealtheye.io/caption-studio/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Perpetual Remembrance Roll — StealthEye">
+<meta name="twitter:description" content="A free, perpetual remembrance roll: enrolled names read aloud every year on the anniversary of their death, forever, free. By StealthEye, an openly AI media company.">
+<script type="application/ld+json" data-empire-seo="v1">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://stealtheye.io/#website",
+      "url": "https://stealtheye.io/",
+      "name": "StealthEye",
+      "publisher": { "@id": "https://stealtheye.io/#organization" }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://stealtheye.io/roll#webpage",
+      "url": "https://stealtheye.io/roll",
+      "name": "The Perpetual Remembrance Roll — StealthEye",
+      "isPartOf": { "@id": "https://stealtheye.io/#website" },
+      "about": { "@id": "https://stealtheye.io/#organization" },
+      "description": "The Perpetual Remembrance Roll: enroll a loved one's name once and it is read aloud by Jane Hollis every year on the anniversary of their death, forever, free. Run by StealthEye, an openly AI media company; the reading voice is a synthetic presenter and the opening is sung by Sytra, an openly AI artist."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json" data-breadcrumb="v1">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://stealtheye.io/" },
+  { "@type": "ListItem", "position": 2, "name": "The Perpetual Remembrance Roll", "item": "https://stealtheye.io/roll" }
+ ]
+}
+</script>
+
+<style>
+#cap-app, #cap-app *{box-sizing:border-box}
+#cap-app{max-width:900px;margin:0 auto;padding:0 16px}
+.drop{border:2px dashed #8a6d1f;border-radius:14px;padding:34px 18px;text-align:center;margin:18px 0;background:#141414}
+.drop.over{border-color:#e8c33c;background:#1c1a10}
+.panel{border:1px solid #333;border-radius:12px;padding:16px;margin:14px 0;background:#111}
+.panel h2{margin-top:0}
+.seg{border:1px solid #2c2c2c;border-radius:10px;padding:10px;margin:10px 0;background:#151515}
+.seg-head{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.seg-head input[type=number]{width:86px}
+.seg-spk{flex:1;min-width:140px}
+.seg-flags{color:#e8c33c;font-size:.85em}
+.seg-text{width:100%;margin-top:8px;background:#0d0d0d;color:#eee;border:1px solid #333;border-radius:8px;padding:8px}
+.seg-btns{margin-top:6px;display:flex;gap:6px;flex-wrap:wrap}
+button,.btn{background:#e8c33c;color:#111;border:0;border-radius:8px;padding:10px 16px;font-weight:700;cursor:pointer}
+button[disabled]{opacity:.45;cursor:default}
+button.ghost{background:#222;color:#eee;border:1px solid #444}
+input[type=text],input[type=number],select,textarea{background:#0d0d0d;color:#eee;border:1px solid #444;border-radius:8px;padding:8px}
+#cap-preview-wrap{position:relative;max-width:720px;margin:10px auto}
+#cap-video{width:100%;display:block;border-radius:10px;background:#000}
+.cap-overlay{position:absolute;left:6%;right:6%;bottom:7%;text-align:center;color:#fff;font-weight:600;font-size:clamp(15px,2.6vw,26px);line-height:1.3;padding:8px 10px;display:none}
+.cap-overlay.style-clean-bar{background:rgba(0,0,0,.78);border-radius:8px}
+.cap-overlay.style-bold-pop{text-shadow:2px 2px 0 #000,-2px 2px 0 #000,2px -2px 0 #000,-2px -2px 0 #000,0 3px 8px #000;background:transparent}
+.cap-overlay.style-karaoke{background:rgba(0,0,0,.78);border-radius:8px}
+.cap-overlay .said{color:#ffd94d}
+.honesty{color:#bbb;font-size:.95em}
+.more-info-link{color:#bbb}
+.progress-note{color:#bbb}
+#diag{color:#999;font-size:.9em;word-break:break-word}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "@id": "https://stealtheye.io/caption-studio/#app",
+   "name": "Caption Studio \u2014 Free Captions In Your Browser, No Upload, No Watermark",
+   "url": "https://stealtheye.io/caption-studio/",
+   "applicationCategory": "MultimediaApplication",
+   "operatingSystem": "Any (browser)",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "description": "Transcribe audio and video to SRT, VTT and TXT on your own device. No watermark, no account, your media never uploaded.",
+   "isAccessibleForFree": true
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://stealtheye.io/caption-studio/#webpage",
+   "url": "https://stealtheye.io/caption-studio/",
+   "name": "Caption Studio \u2014 Free Captions In Your Browser, No Upload, No Watermark | StealthEye",
+   "speakable": {
+    "@type": "SpeakableSpecification",
+    "cssSelector": [
+     ".lede",
+     "h1"
+    ]
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://stealtheye.io/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Caption Studio",
+     "item": "https://stealtheye.io/caption-studio"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body data-world="house">
+
+<div class="glow" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="top">
+  <span class="top-name">STEALTHEYE</span>
+  <span class="top-role mono">INDEPENDENT LABEL — LODI, OHIO</span>
+</header>
+
+
+<main>
+
+<div id="cap-app">
+<p class="lede">Captions from your own audio or video, made on your device. No watermark, downloads in SRT, VTT and TXT, and your media is never uploaded.</p>
+<div class="drop" id="cap-drop"><p><strong>Drop an audio or video file here</strong> — MP3, WAV, M4A, MP4, MOV or WebM, up to 30 minutes and 200 MB.</p>
+<p><input type="file" id="cap-file" accept="audio/*,video/*,.mp3,.wav,.m4a,.mp4,.mov,.webm"></p></div>
+<section class="panel" id="preflight" style="display:none">
+<h2>Before anything downloads</h2>
+<p><strong id="pf-name"></strong><br><span id="pf-meta"></span></p>
+<div class="row"><label>Model <select id="model">
+<option value="tiny">Fast — Whisper tiny (~44 MB)</option>
+<option value="base" selected>Balanced — Whisper base (~78 MB)</option>
+<option value="small">Best — Whisper small (~242 MB, desktop)</option>
+</select></label>
+<label>Engine <select id="device">
+<option value="wasm" selected>WASM (works everywhere)</option>
+<option value="webgpu">WebGPU (fast GPUs only)</option>
+</select></label>
+<label>Language <select id="lang">
+<option value="auto">Auto-detect</option><option value="en">English</option><option value="es">Spanish</option>
+<option value="de">German</option><option value="fr">French</option><option value="hi">Hindi</option>
+<option value="pt">Portuguese</option><option value="id">Indonesian</option>
+</select></label></div>
+<p id="pf-model-note" class="honesty"></p>
+<p class="honesty">Honest expectations: this is a fast first draft. On clear, single-speaker recordings expect roughly 95–98% of words right; on noisy, accented or multi-speaker audio, expect to correct a lot more. Always proofread before publishing — captions only count as accessible once a person has checked them. Quiet or silent stretches can produce invented text; the editor makes those lines easy to spot and delete.</p>
+<p><button id="btn-transcribe">TRANSCRIBE ON THIS DEVICE</button> <button id="btn-cancel" class="ghost" style="display:none">Cancel</button></p>
+</section>
+<p id="cap-status" role="status">Pick a file to start. Your audio and video never leave your device — transcription, editing and burn-in all happen in this browser.</p>
+<div id="cap-preview-wrap" style="display:none"><video id="cap-video" controls playsinline></video><div id="cap-overlay" class="cap-overlay"></div></div>
+<section class="panel" id="editor-panel">
+<h2>Editor <span id="seg-count" class="honesty"></span></h2>
+<div class="row"><input type="text" id="fr-find" placeholder="Find"> <input type="text" id="fr-replace" placeholder="Replace with"> <button id="btn-fr" class="ghost">Find &amp; replace</button></div>
+<div class="row"><input type="text" id="vocab" placeholder="Vocabulary — your names and jargon, comma separated" style="flex:1;min-width:220px"> <button id="btn-vocab" class="ghost">Apply my spellings</button> <button id="btn-add" class="ghost">Add a line</button></div>
+<p class="honesty">Readability checks flag lines that run fast (over ~20 characters a second), sit under a second, or overflow two 42-character lines. They are reading aids, not a compliance certificate. Speaker labels are manual: type a name on any line.</p>
+<div id="segments"></div>
+</section>
+<section class="panel" id="exports" style="display:none">
+<h2>Export — free, no watermark</h2>
+<div class="row">
+<button id="dl-srt">SRT</button><button id="dl-srt-fb" class="ghost">SRT for Facebook (name.en_US.srt)</button>
+<button id="dl-vtt" class="ghost">WebVTT</button><button id="dl-txt" class="ghost">TXT (timed)</button>
+<button id="dl-txt-plain" class="ghost">TXT (plain)</button><button id="btn-copy" class="ghost">Copy SRT</button>
+<button id="dl-json" class="ghost">Project JSON</button>
+<label class="ghost" style="padding:10px 14px;border-radius:8px;border:1px solid #444;cursor:pointer">Import project <input type="file" id="import-json" accept=".json" style="display:none"></label>
+</div>
+<p class="honesty">Projects and captions live only in this browser and vanish if you clear its data — export the project JSON to keep your work.</p>
+</section>
+<section class="panel" id="burn-panel" style="display:none">
+<h2>Burn captions into the video — free</h2>
+<p class="honesty">Up to 10 minutes, up to 1080p. Keep this tab open while it works. If this browser cannot encode video, the caption files above still work everywhere — you are never at a dead end.</p>
+<div class="row"><label>Style <select id="burn-style">
+<option value="clean-bar">Clean Bar</option><option value="bold-pop">Bold Pop</option><option value="karaoke">Karaoke Highlight</option>
+</select></label>
+<button id="btn-burn">BURN IN &amp; DOWNLOAD</button> <button id="btn-burn-cancel" class="ghost" style="display:none">Cancel</button></div>
+</section>
+
+<p id="diag"></p>
+</div>
+<script type="module" src="app/caption-app.js"></script>
+
+<p class="more-info-link">More info — privacy, how the models work, accuracy honesty, limits, paid extras and licences: <a href="https://stealtheye.io/more-info#caption-studio">stealtheye.io/more-info</a></p>
+
+
+</main>
+
+<footer>
+  <p>Free tool by StealthEye. Live version: <a href="https://stealtheye.io/caption-studio/">stealtheye.io/caption-studio</a></p>
+</footer>
+
+</body>
+</html>
