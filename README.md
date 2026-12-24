@@ -2,7 +2,7 @@
 
 Free captions in the browser: transcribe audio or video on the device with Whisper models, edit the segments, and export SRT, VTT or TXT, or burn the captions into the video. No watermark and no upload; the media never leaves the device. Speech models are downloaded from Hugging Face the first time they are used and cached on the device.
 
-Live version: https://stealtheye.io/caption-studio/
+Live version: https://stealtheye.io/caption-studio/?utm_source=github&utm_medium=oss&utm_campaign=caption-studio
 
 ## Run it
 
